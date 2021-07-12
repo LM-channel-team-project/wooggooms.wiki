@@ -26,8 +26,9 @@ const app = http.createServer((req, res) =>{
 ```
 
 지정된 경로로 GET 요청을 보내면, 브라우저는 main.html을 렌더링하여 화면에 출력합니다. 그러나 동시에 페이지가 무한히 로드되는 오류가 발생합니다.
+오류의 원인을 찾기 위해 개발자 도구 - Network 탭을 확인해봅니다. ```script.js``` 파일에 대한 요청이 pending 상태에 멈춰있음을 알 수 있었습니다.  
 
-오류의 원인을 찾기 위해 개발자 도구 - Network 탭을 확인해봅니다. ```script.js``` 파일에 대한 요청이 pending 상태에 멈춰있음을 알 수 있었습니다.
+![개발자도구-Network](https://github.com/42KIM/42KIM.github.io/blob/source/src/images/staticfile.PNG?raw=true)
 
 즉, 이를 통해서 우리는 브라우저가 ```main.html``` 파일 내부에 \<script> 태그로 참조하고 있는 ```script.js``` 파일을 함께 요청하고 있음을 알 수 있었습니다. 이는 ```main.html``` 파일을 서빙할 때 ```script.js```가 자동으로 함께 제공되는 것이 아니라, 해당 파일을 제공해 줄 별개의 처리가 필요했다는 것을 뜻합니다. 따라서 메인 페이지의 자바스크립트 파일을 서빙하기 위해서 ```server.js```에는 다음과 같은 처리가 필요합니다.
 
