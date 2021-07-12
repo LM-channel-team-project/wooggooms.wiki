@@ -26,7 +26,7 @@ const app = http.createServer((req, res) =>{
 ```
 
 지정된 경로로 GET 요청을 보내면, 브라우저는 main.html을 렌더링하여 화면에 출력합니다. 그러나 동시에 페이지가 무한히 로드되는 오류가 발생합니다.
-오류의 원인을 찾기 위해 개발자 도구 - Network 탭을 확인해봅니다. ```script.js``` 파일에 대한 요청이 pending 상태에 멈춰있음을 알 수 있었습니다.  
+오류의 원인을 찾기 위해 개발자 도구 - Network 탭을 확인해봅니다. localhost:3000/script.js 라는 URL로 ```script.js``` 파일에 대한 요청이 pending 상태에 멈춰있음을 알 수 있었습니다.  
 
 ![개발자도구-Network](https://github.com/42KIM/42KIM.github.io/blob/source/src/images/staticfile.PNG?raw=true)
 
@@ -73,3 +73,4 @@ Express가 가진 ```express.static``` 미들웨어 함수를 사용하면, 지�
 ```javascript
 app.use(express.static('public'));
 ```  
+이제 localhost:3000에 접속하면 ```main.html``` 파일이 제공됩니다. 이어서 해당 파일 내부에서 참조하는 ```script.js``` 파일을 브라우저가 로드하게 되는데, 이제는 따로 '/script.js'라는 주소에 대한 처리 없이도 Express의 static 미들웨어에 의해 public 디렉토리에 있는 ```script.js```가 성공적으로 제공되는 것을 알 수 있습니다.
