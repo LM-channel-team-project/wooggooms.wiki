@@ -102,7 +102,7 @@ node-static은 ```new static.Server('./public')```을 통해 public 디렉토리
 
 Express 프레임워크를 사용하면 더욱 간단하게 정적 파일을 제공할 수 있습니다. Express에 내장된 ```express.static``` 미들웨어 함수를 사용하면, 지정한 디렉토리에 위치한 모든 정적 파일을 알아서 대신 검색하여 제공하기 때문입니다.
 
-```server.js```에서 다음과 같이 static 미들웨어 함수를 호출한다.다.
+```server.js```에서 다음과 같이 static 미들웨어 함수를 호출한다.
 
 ```javascript
 const express = require('express');
