@@ -43,7 +43,7 @@ BEM은 컴포넌트 기반의 접근법으로서, UI를 여러 개의 독립적�
 
 ### Element에 Nesting을 적용해도 될까요?
 
-[공식 문서](https://en.bem.info/methodology/faq/#why-not-create-elements-of-elements-block__elem1__elem2)을 보면 Element의 Element 구조는 Block의 내부 구조를 변경할 수 없게 한다고 설명합니다. 코드 변경 없이 Element를 추가, 교체, 삭제하기 위해서 Element에 Nesting을 적용하지 않습니다.
+[공식 문서](https://en.bem.info/methodology/faq/#why-not-create-elements-of-elements-block__elem1__elem2)를 보면 Element의 Element 구조는 Block의 내부 구조를 변경할 수 없게 한다고 설명합니다. 코드 변경 없이 Element를 추가, 교체, 삭제하기 위해서 Element에 Nesting을 적용하지 않습니다.
 
 ## 보완점
 
